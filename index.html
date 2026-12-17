@@ -63,7 +63,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;color:#
 <button class="active" data-target="home">⌂　Главная</button><button data-target="cities">⌖　Города</button><button data-target="about">◈　О стране</button><button data-target="places">✧　Достопримечательности</button><button data-target="travel">✈　Путешествие</button><button data-target="facts">✦　Интересные факты</button>
 </nav><div class="side-note"><strong>Савадика!</strong>Так по-тайски звучит приветствие. Исследуй страну улыбок — от шумного Бангкока до тихих островов.</div></aside>
 <main>
-<div class="topbar"><div class="crumb">Путеводитель по Юго-Восточной Азии</div><div class="top-actions"><input class="search" id="search" placeholder="Найти город или место…"><button class="pill" onclick="document.getElementById('cities').scrollIntoView()">RU　⌄</button></div></div>
+<div class="topbar"><div class="crumb">Путеводитель по Юго-Восточной Азии</div><div class="top-actions"><input class="search" id="search" placeholder="Найти город или место…"><button class="pill" id="langToggle" type="button">RU　⌄</button></div></div>
 <section id="home" class="hero"><div class="hero-copy"><div class="eyebrow">страна улыбок · kingdom of thailand</div><h1>Таиланд</h1><p>Место, где золотые храмы встречаются с бирюзовым морем, а древние традиции — с энергией большого города.</p><button class="cta" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Открыть Таиланд　→</button></div></section>
 <section id="about" class="section"><div class="section-head"><div><div class="tiny-label">Знакомство со страной</div><h2>Таиланд в двух словах</h2><p>Главное о географии, культуре и жизни страны</p></div></div>
 <div class="grid"><div class="panel overview"><div><h3>Королевство в сердце Юго-Восточной Азии</h3><p>Таиланд расположен на полуостровах Индокитай и Малакка. Он граничит с Мьянмой, Лаосом, Камбоджей и Малайзией. Страну омывают Андаманское море и Сиамский залив. Здесь есть горы на севере, плодородные равнины в центре и тропические острова на юге.</p><div class="stats"><div class="stat"><b>Бангкок</b><span>Столица</span></div><div class="stat"><b>≈ 513 тыс.</b><span>км² — площадь</span></div><div class="stat"><b>≈ 71 млн</b><span>человек</span></div><div class="stat"><b>Тайский</b><span>Государственный язык</span></div><div class="stat"><b>Бат (THB)</b><span>Валюта</span></div><div class="stat"><b>UTC+7</b><span>Часовой пояс</span></div></div></div>
@@ -131,16 +131,333 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;color:#
 <footer><span>THAILAND — маленькое путешествие по большой стране</span><span>Информационный путеводитель</span></footer>
 </main></div>
 <script>
-const cities=[
-{name:'Бангкок',sub:'Столица и культурный центр',region:'Центральный Таиланд',img:'images/bangkok.jpg',desc:'Бангкок — динамичная столица, где современные небоскрёбы соседствуют с древними храмами и оживлёнными рынками. Город известен Большим королевским дворцом, храмом Ват-Арун и уличной кухней.',tags:['Столица','Храмы','Городская жизнь']},
-{name:'Пхукет',sub:'Пляжи и отдых',region:'Южный Таиланд',img:'images/phuket.jpg',desc:'Пхукет — крупнейший остров Таиланда. Здесь можно найти длинные песчаные пляжи, смотровые площадки, старый город с китайско-португальской архитектурой и отправиться на морские экскурсии.',tags:['Остров','Пляжи','Море']},
-{name:'Чиангмай',sub:'Традиции и природа',region:'Северный Таиланд',img:'images/chiangmai.jpg',desc:'Чиангмай расположен среди гор на севере страны. Он знаменит старым городом, храмами, ночными рынками, ремесленными мастерскими и близостью к природным паркам.',tags:['Горы','Культура','Рынки']},
-{name:'Паттайя',sub:'Море и развлечения',region:'Восточное побережье',img:'images/pattaya.jpg',desc:'Паттайя — прибрежный город недалеко от Бангкока. Помимо пляжей, здесь есть остров Ко Лан, смотровые площадки, сады и культурные достопримечательности.',tags:['Побережье','Острова','Отдых']},
-{name:'Краби',sub:'Скалы и бухты',region:'Южный Таиланд',img:'images/krabi.jpg',desc:'Провинция Краби известна впечатляющими известняковыми скалами, бирюзовыми бухтами и островами. Это направление выбирают ради природы, морских прогулок и красивых видов.',tags:['Природа','Скалистые берега','Острова']}
+const translations = {
+ru: {
+  nav: ['⌂　Главная','⌖　Города','◈　О стране','✧　Достопримечательности','✈　Путешествие','✦　Интересные факты'],
+  crumb:'Путеводитель по Юго-Восточной Азии',
+  search:'Найти город или место…',
+  side:'Так по-тайски звучит приветствие. Исследуй страну улыбок — от шумного Бангкока до тихих островов.',
+  eyebrow:'страна улыбок · kingdom of thailand',
+  heroTitle:'Таиланд',
+  heroDesc:'Место, где золотые храмы встречаются с бирюзовым морем, а древние традиции — с энергией большого города.',
+  heroButton:'Открыть Таиланд　→',
+  aboutLabel:'Знакомство со страной',
+  aboutTitle:'Таиланд в двух словах',
+  aboutSub:'Главное о географии, культуре и жизни страны',
+  overviewTitle:'Королевство в сердце Юго-Восточной Азии',
+  overviewDesc:'Таиланд расположен на полуостровах Индокитай и Малакка. Он граничит с Мьянмой, Лаосом, Камбоджей и Малайзией. Страну омывают Андаманское море и Сиамский залив. Здесь есть горы на севере, плодородные равнины в центре и тропические острова на юге.',
+  stats:['Столица','км² — площадь','человек','Государственный язык','Валюта','Часовой пояс'],
+  map:'ГЕОГРАФИЧЕСКОЕ ПОЛОЖЕНИЕ',
+  why:'Почему сюда едут',
+  reasonsTitle:'Пять причин влюбиться',
+  reasons:[
+    '🌴 Природа и пляжи — тропические острова и национальные парки.',
+    '🛕 Культура — буддийские храмы, дворцы и традиционные праздники.',
+    '🍜 Кухня — яркие сочетания кислого, острого, сладкого и солёного.',
+    '🚆 Разнообразие — мегаполис, горные города и спокойные побережья.',
+    '☀️ Тёплый климат — тропическая погода большую часть года.'
+  ],
+  citiesLabel:'Выбери направление',
+  citiesTitle:'Города и регионы',
+  citiesSub:'Нажми на карточку — справа появится подробная информация',
+  placesLabel:'Что посмотреть',
+  placesTitle:'Места, которые запоминаются',
+  placesSub:'От древней архитектуры до природных чудес',
+  tiles:[
+    ['Храмы Бангкока','Ват-Арун и Большой королевский дворец знакомят с историей и искусством Таиланда.'],
+    ['Острова Пхи-Пхи','Известны известняковыми скалами, чистой водой и живописными бухтами.'],
+    ['Национальные парки','Тропические леса, водопады и разнообразие животных и растений.'],
+    ['Пейзажи Таиланда','Живописные горы, тропические побережья и острова.']
+  ],
+  travelLabel:'Полезно знать',
+  travelTitle:'Перед поездкой',
+  travelSub:'Несколько особенностей, которые помогут подготовиться',
+  travel:[
+    ['Климат','Тропический. Обычно выделяют жаркий, влажный и более прохладный сезоны.'],
+    ['Этикет','При посещении храмов принято закрывать плечи и колени, а обувь снимать у входа.'],
+    ['Транспорт','В Бангкоке есть метро BTS и MRT, автобусы, речные лодки и такси.'],
+    ['Еда','Попробуй пад-тай, том-ям, сом-там и манго с клейким рисом.']
+  ],
+  factsLabel:'Немного удивительного',
+  factsTitle:'Интересные факты',
+  factsHeading:'Знаешь ли ты?',
+  facts:[
+    'Таиланд — единственная страна Юго-Восточной Азии, которая не была колонизирована европейской державой.',
+    '🐘 Слон — важный символ тайской культуры и истории.',
+    '🎉 Сонгкран — традиционный тайский Новый год, который отмечают в апреле водными праздниками.',
+    '🛶 Плавучие рынки напоминают о роли рек и каналов в повседневной жизни страны.'
+  ],
+  footer:['THAILAND — маленькое путешествие по большой стране','Информационный путеводитель'],
+  notFound:'Не нашли совпадений. Попробуй название города или раздела.'
+},
+en: {
+  nav:['⌂　Home','⌖　Cities','◈　About Thailand','✧　Attractions','✈　Travel','✦　Fun Facts'],
+  crumb:'A Southeast Asia Travel Guide',
+  search:'Search for a city or place…',
+  side:'This is a traditional Thai greeting. Explore the Land of Smiles — from lively Bangkok to peaceful tropical islands.',
+  eyebrow:'the land of smiles · kingdom of thailand',
+  heroTitle:'Thailand',
+  heroDesc:'Where golden temples meet turquoise seas, and ancient traditions blend with the energy of modern cities.',
+  heroButton:'Explore Thailand　→',
+  aboutLabel:'Discover the country',
+  aboutTitle:'Thailand at a glance',
+  aboutSub:'An introduction to the country’s geography, culture and lifestyle',
+  overviewTitle:'A kingdom in the heart
+
+
+Southeast Asia',
+  overviewDesc:'Thailand is located on the Indochinese and Malay peninsulas. It shares borders with Myanmar, Laos, Cambodia and Malaysia. The country is bordered by the Andaman Sea and the Gulf of Thailand. Its landscapes include northern mountains, fertile central plains and tropical southern islands.',
+  stats:['Capital','km² — area','people','Official language','Currency','Time zone'],
+  map:'GEOGRAPHICAL LOCATION',
+  why:'Why visit Thailand?',
+  reasonsTitle:'Five reasons to fall in love',
+  reasons:[
+    '🌴 Nature and beaches — tropical islands and national parks.',
+    '🛕 Culture — Buddhist temples, palaces and traditional festivals.',
+    '🍜 Cuisine — exciting combinations of sour, spicy, sweet and salty flavours.',
+    '🚆 Variety — a vibrant metropolis, mountain towns and peaceful coastlines.',
+    '☀️ Warm climate — tropical weather throughout much of the year.'
+  ],
+  citiesLabel:'Choose your destination',
+  citiesTitle:'Cities and regions',
+  citiesSub:'Select a card to see detailed information',
+  placesLabel:'Things to see',
+  placesTitle:'Places to remember',
+  placesSub:'From ancient architecture to natural wonders',
+  tiles:[
+    ['Bangkok Temples','Wat Arun and the Grand Palace offer a glimpse into Thailand’s history and art.'],
+    ['Phi Phi Islands','Famous for limestone cliffs, clear waters and picturesque bays.'],
+    ['National Parks','Explore tropical forests, waterfalls and diverse wildlife.'],
+    ['Thai Landscapes','Discover scenic mountains, tropical coastlines and beautiful islands.']
+  ],
+  travelLabel:'Useful information',
+  travelTitle:'Before you travel',
+  travelSub:'A few things to know before your trip',
+  travel:[
+    ['Climate','Thailand has a tropical climate, with hot, rainy and relatively cool seasons.'],
+    ['Etiquette','When visiting temples, cover your shoulders and knees and remove your shoes before entering.'],
+    ['Transport','Bangkok offers BTS and MRT trains, buses, river boats and taxis.'],
+    ['Food','Try pad thai, tom yum, som tam and mango sticky rice.']
+  ],
+  factsLabel:'Something surprising',
+  factsTitle:'Interesting facts',
+  factsHeading:'Did you know?',
+  facts:[
+    'Thailand is the only country in Southeast Asia that was never colonised by a European power.',
+    '🐘 The elephant is an important symbol of Thai culture and history.',
+    '🎉 Songkran is the traditional Thai New Year, celebrated in April with water festivals.',
+    '🛶 Floating markets reflect the historic importance of rivers and canals in everyday Thai life.'
+  ],
+  footer:['THAILAND — a little journey through a great country','Travel guide']
+}
+};
+
+const cities = [
+{
+ name:['Бангкок','Bangkok'],
+ sub:['Столица и культурный центр','Capital and cultural centre'],
+ region:['Центральный Таиланд','Central Thailand'],
+ img:'images/bangkok.jpg',
+ desc:[
+ 'Бангкок — динамичная столица, где современные небоскрёбы соседствуют с древними храмами и оживлёнными рынками. Город известен Большим королевским дворцом, храмом Ват-Арун и уличной кухней.',
+ 'Bangkok is a dynamic capital where modern skyscrapers stand alongside ancient temples and lively markets. The city is famous for the Grand Palace, Wat Arun and its street food.'
+ ],
+ tags:[['Столица','Храмы','Городская жизнь'],['Capital','Temples','City life']]
+},
+{
+ name:['Пхукет','Phuket'],
+ sub:['Пляжи и отдых','Beaches and relaxation'],
+ region:['Южный Таиланд','Southern Thailand'],
+ img:'images/phuket.jpg',
+ desc:[
+ 'Пхукет — крупнейший остров Таиланда. Здесь можно найти длинные песчаные пляжи, смотровые площадки, старый город с китайско-португальской архитектурой и отправиться на морские экскурсии.',
+ 'Phuket is Thailand’s largest island. It offers long sandy beaches, scenic viewpoints, an Old Town with Sino-Portuguese architecture and a variety of boat trips.'
+ ],
+ tags:[['Остров','Пляжи','Море'],['Island','Beaches','Sea']]
+},
+{
+ name:['Чиангмай','Chiang Mai'],
+ sub:['Традиции и природа','Traditions and nature'],
+ region:['Северный Таиланд','Northern Thailand'],
+ img:'images/chiangmai.jpg',
+ desc:[
+ 'Чиангмай расположен среди гор на севе
+
+
+head p',t.placesSub);
+  $$('#places .tile').forEach((el,i)=>{
+    setText.call(null,`#places .tile:nth-child(${i+1}) b`,t.tiles[i][0]);
+    const p=el.querySelector('p');
+    if(p)p.textContent=t.tiles[i][1];
+  });
+
+  setText('#travel .tiny-label',t.travelLabel);
+  setText('#travel h2',t.travelTitle);
+  setText('#travel .section-head p',t.travelSub);
+  $$('#travel .fact').forEach((el,i)=>{
+    el.querySelector('b').textContent=t.travel[i][0];
+    el.querySelector('span').textContent=t.travel[i][1];
+  });
+
+  setText('#facts .tiny-label',t.factsLabel);
+  setText('#facts h2',t.factsTitle);
+  setText('#facts .panel h3',t.factsHeading);
+  $$('#facts .panel p').forEach((el,i)=>{
+    if(t.facts[i]) el.textContent=t.facts[i];
+  });
+
+  $$('#facts .panel p').forEach(el=>{
+    if(!el.textContent.trim()) el.remove();
+  });
+
+  $$('.mapbox img').forEach(el=>el.alt=lang==='ru'?'Географическое положение Таиланда':'Geographical location of Thailand');
+  setText('footer span:first-child',t.footer[0]);
+  setText('footer span:last-child',t.footer[1]);
+
+  renderCities();
+}
+
+$('#langToggle').addEventListener('click',()=>{
+  setLanguage(lang==='ru'?'en':'ru');
+});
+
+$$('nav button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    $$('nav button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById(b.dataset.target).scrollIntoView({behavior:'smooth'});
+  });
+});
+
+$('#search').addEventListener('keydown',e=>{
+  if(e.key!=='Enter') return;
+  const q=e.target.value.toLowerCase().trim();
+  const i=cities.findIndex(c=>
+    c.name.some(v=>v.toLowerCase().includes(q)) ||
+    c.sub.some(v=>v.toLowerCase().includes(q))
+  );
+  if(i>=0){
+    chooseCity(i);
+    $('#cities').scrollIntoView({behavior:'smooth'});
+  } else {
+    const el=$$('section').find(s=>s.innerText.toLowerCase().includes(q));
+    if(el) el.scrollIntoView({behavior:'smooth'});
+    else alert(translations[lang].notFound);
+  }
+});
+
+setLanguage(lang); of
+
+
+ре страны. Он знаменит старым городом, храмами, ночными рынками, ремесленными мастерскими и близостью к природным паркам.',
+ 'Chiang Mai is nestled among the mountains of northern Thailand. It is known for its Old City, temples, night markets, craft workshops and nearby nature parks.'
+ ],
+ tags:[['Горы','Культура','Рынки'],['Mountains','Culture','Markets']]
+},
+{
+ name:['Паттайя','Pattaya'],
+ sub:['Море и развлечения','Sea and entertainment'],
+ region:['Восточное побережье','Eastern Coast'],
+ img:'images/pattaya.jpg',
+ desc:[
+ 'Паттайя — прибрежный город недалеко от Бангкока. Помимо пляжей, здесь есть остров Ко Лан, смотровые площадки, сады и культурные достопримечательности.',
+ 'Pattaya is a coastal city near Bangkok. Along with its beaches, the area offers Koh Larn Island, scenic viewpoints, gardens and cultural attractions.'
+ ],
+ tags:[['Побережье','Острова','Отдых'],['Coast','Islands','Relaxation']]
+},
+{
+ name:['Краби','Krabi'],
+ sub:['Скалы и бухты','Cliffs and bays'],
+ region:['Южный Таиланд','Southern Thailand'],
+ img:'images/krabi.jpg',
+ desc:[
+ 'Провинция Краби известна впечатляющими известняковыми скалами, бирюзовыми бухтами и островами. Это направление выбирают ради природы, морских прогулок и красивых видов.',
+ 'Krabi Province is famous for its impressive limestone cliffs, turquoise bays and islands. Visitors come for nature, boat trips and spectacular scenery.'
+ ],
+ tags:[['Природа','Скалистые берега','Острова'],['Nature','Rocky coastlines','Islands']]
+}
 ];
-const grid=document.getElementById('cityGrid');
-function chooseCity(i){const c=cities[i];document.querySelectorAll('.city-card').forEach((el,n)=>el.classList.toggle('selected',n===i));document.getElementById('cityImage').src=c.img;document.getElementById('cityImage').alt=c.name;document.getElementById('cityRegion').textContent=c.region;document.getElementById('cityName').textContent=c.name;document.getElementById('cityDesc').textContent=c.desc;document.getElementById('cityTags').innerHTML=c.tags.map(t=>`<span class="chip">${t}</span>`).join('')}
-cities.forEach((c,i)=>{const b=document.createElement('button');b.className='city-card'+(i===0?' selected':'');b.innerHTML=`<img src="${c.img}" alt="${c.name}"><div><b>${c.name}</b><span>${c.sub}</span></div>`;b.addEventListener('click',()=>chooseCity(i));grid.appendChild(b)});chooseCity(0);
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.target).scrollIntoView({behavior:'smooth'})}));
-document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=e.target.value.toLowerCase().trim();const i=cities.findIndex(c=>c.name.toLowerCase().includes(q));if(i>=0){chooseCity(i);document.getElementById('cities').scrollIntoView({behavior:'smooth'})}else{const el=[...document.querySelectorAll('section')].find(s=>s.innerText.toLowerCase().includes(q));if(el)el.scrollIntoView({behavior:'smooth'});else alert('Не нашли совпадений. Попробуй название города или раздела.')}}});
+
+let lang = localStorage.getItem('thailand-language') || 'ru';
+let selectedCity = 0;
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+function setText(selector, value) {
+  const el = $(selector);
+  if (el) el.textContent = value;
+}
+
+function renderCities() {
+  const grid = $('#cityGrid');
+  grid.innerHTML = '';
+  cities.forEach((c,i) => {
+    const b = document.createElement('button');
+    b.className = 'city-card' + (i === selectedCity ? ' selected' : '');
+    b.innerHTML = `<img src="${c.img}" alt="${c.name[lang==='ru'?0:1]}"><div><b>${c.name[lang==='ru'?0:1]}</b><span>${c.sub[lang==='ru'?0:1]}</span></div>`;
+    b.addEventListener('click', () => chooseCity(i));
+    grid.appendChild(b);
+  });
+  chooseCity(selectedCity);
+}
+
+function chooseCity(i) {
+  selectedCity = i;
+  const c = cities[i];
+  const n = lang === 'ru' ? 0 : 1;
+  $$('.city-card').forEach((el,j) => el.classList.toggle('selected',j===i));
+  $('#cityImage').src = c.img;
+  $('#cityImage').alt = c.name[n];
+  setText('#cityRegion',c.region[n]);
+  setText('#cityName',c.name[n]);
+  setText('#cityDesc',c.desc[n]);
+  $('#cityTags').innerHTML = c.tags[n].map(t=>`<span class="chip">${t}</span>`).join('');
+}
+
+function setLanguage(next) {
+  lang = next;
+  localStorage.setItem('thailand-language',lang);
+  const t = translations[lang];
+  const n = lang === 'ru' ? 0 : 1;
+
+  document.documentElement.lang = lang;
+  $('#langToggle').textContent = lang.toUpperCase()+'　⌄';
+
+  $$('#cityGrid').forEach(()=>{});
+  $$('#nav-placeholder');
+  $$('nav button').forEach((b,i)=>b.textContent=t.nav[i]);
+
+  setText('.crumb',t.crumb);
+  $('#search').placeholder=t.search;
+  $('.side-note').innerHTML=`<strong>Савадика!</strong>${t.side}`;
+  setText('.eyebrow',t.eyebrow);
+  setText('.hero h1',t.heroTitle);
+  setText('.hero p',t.heroDesc);
+  setText('.cta',t.heroButton);
+
+  setText('#about .tiny-label',t.aboutLabel);
+  setText('#about h2',t.aboutTitle);
+  setText('#about .section-head p',t.aboutSub);
+  setText('.overview h3',t.overviewTitle);
+  setText('.overview p',t.overviewDesc);
+
+  $$('.stat span').forEach((el,i)=>el.textContent=t.stats[i]);
+  setText('.map-caption',t.map);
+  setText('#about .panel .tiny-label',t.why);
+  setText('#about .panel h3',t.reasonsTitle);
+  $$('#about .panel p').forEach((el,i)=>el.textContent=t.reasons[i]);
+
+  setText('#cities .tiny-label',t.citiesLabel);
+  setText('#cities h2',t.citiesTitle);
+  setText('#cities .section-head p',t.citiesSub);
+
+  setText('#places .tiny-label',t.placesLabel);
+  setText('#places h2',t.placesTitle);
+  setText('#places .section-
+
+
+
+
+
+
 </script></body></html>
